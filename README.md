@@ -23,12 +23,8 @@
 
 ## What it is
 
-AI autonomous penetration testing system — self-hosted, model-agnostic, evidence-driven
 
-- Self-hosted, model-agnostic (local or cloud)
-- MCP tool ecosystem integration
-- Evidence-driven finding reports
-- One-command Docker deployment
+Rather than routing sensitive target telemetry through external cloud scanners, enterprise red teams deploy artex on internal infrastructure for private, agent-driven offensive security assessments. Containerized reconnaissance workers enumerate exposed services within authorized network scopes, multi-step reasoning loops validate exploitable flaws with concrete proof-of-concept traces, and air-gap-friendly reporting pipelines consolidate prioritized remediation guidance straight from artex without third-party data exposure.
 
 ## Quick start
 
