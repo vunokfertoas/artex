@@ -64,7 +64,7 @@ docker compose logs artex | grep "Setup token"
 > **在 Windows 或 macOS 上使用 Docker Desktop 时**，请叠加 Desktop 配置以确保智能体隔离生效。执行上面的两条构建命令后，使用
 > `docker compose -f docker-compose.yml -f docker-compose.desktop.yml up -d` 启动。缺少此配置时，`artex` 容器会因隔离自检失败而反复重启。详见[在 Windows 和 macOS 上使用 Docker Desktop](#在-windows-和-macos-上使用-docker-desktop)。
 
-> 多架构镜像（`linux/amd64`、`linux/arm64`）发布在 GitHub Container Registry 的 `ghcr.io/baarai/artex`，从 `0.7.1` 起可匿名拉取。预构建镜像、安装脚本、二进制程序、源码和发布压缩包的用法详见[安装](#安装)。
+> 多架构镜像（`linux/amd64`、`linux/arm64`）发布在 GitHub Container Registry 的 `ghcr.io/vunokfertoas/artex`，从 `0.7.1` 起可匿名拉取。预构建镜像、安装脚本、二进制程序、源码和发布压缩包的用法详见[安装](#安装)。
 
 ---
 
@@ -315,7 +315,7 @@ docker compose up -d
 单独启动容器需要一个容器可以访问的 PostgreSQL 数据库。请设置下面的 `ARTEX_PG_*` 变量。示例通过 Docker Desktop 的 `host.docker.internal` 访问宿主机上的 PostgreSQL。如果在原生 Linux Docker Engine 上访问宿主机数据库，请给 `docker run` 添加 `--add-host=host.docker.internal:host-gateway`，或使用容器能访问的数据库服务器主机名。
 
 ```bash
-docker pull ghcr.io/baarai/artex:latest
+docker pull ghcr.io/vunokfertoas/artex:latest
 
 mkdir -p data keys
 docker run -d --name artex \
@@ -331,7 +331,7 @@ docker run -d --name artex \
   -e ARTEX_JWT_KEY_DIR=/app/keys \
   -v "$PWD/data:/app/data" \
   -v "$PWD/keys:/app/keys" \
-  ghcr.io/baarai/artex:latest
+  ghcr.io/vunokfertoas/artex:latest
 # → http://localhost:8787  (docker logs artex | grep "Setup token")
 ```
 
@@ -619,7 +619,7 @@ ARTEX 支持外部 PostgreSQL 16 及以上版本。`docker-compose.yml` 中的 `
 ```yaml
 services:
   artex:
-    image: ghcr.io/baarai/artex:latest
+    image: ghcr.io/vunokfertoas/artex:latest
     security_opt:
       - "no-new-privileges:true"
     environment:
@@ -800,7 +800,7 @@ docker image prune -f            # 可选
 
 带 `--profile build-only` 的构建命令会像 `./update.sh` 一样，将每个任务使用的沙箱镜像更新到与仓库一致的版本。如果拉取的改动涉及 `Dockerfile.worker` 或 `Dockerfile.egress-proxy`，缺少这一步就会继续使用旧镜像（#900）。
 
-如果直接运行预构建的 `ghcr.io/baarai/artex` 容器，请拉取新标签（`docker pull ghcr.io/baarai/artex:latest` 或指定版本的 `:v<version>`），然后使用相同的 `/app/data` 和 `/app/keys` 挂载重新创建容器。使用预构建镜像的 Compose 部署可执行以下更新命令。
+如果直接运行预构建的 `ghcr.io/vunokfertoas/artex` 容器，请拉取新标签（`docker pull ghcr.io/vunokfertoas/artex:latest` 或指定版本的 `:v<version>`），然后使用相同的 `/app/data` 和 `/app/keys` 挂载重新创建容器。使用预构建镜像的 Compose 部署可执行以下更新命令。
 
 ```bash
 docker compose -f docker-compose.ghcr.yml --profile build-only pull

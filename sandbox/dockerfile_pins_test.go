@@ -496,7 +496,7 @@ func TestReleaseWorkflowVerifiesGHCRComposeTagPin(t *testing.T) {
 	}
 	for i, line := range strings.Split(composeText, "\n") {
 		trimmed := strings.TrimSpace(line)
-		if strings.HasPrefix(trimmed, "#") || !strings.Contains(trimmed, "ghcr.io/baarai/artex") {
+		if strings.HasPrefix(trimmed, "#") || !strings.Contains(trimmed, "ghcr.io/vunokfertoas/artex") {
 			continue
 		}
 		if strings.Contains(trimmed, ":latest") {

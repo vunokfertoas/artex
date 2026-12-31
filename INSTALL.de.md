@@ -270,7 +270,7 @@ setzt ein bestehendes Passwort nicht zurück.
 
 ### Das GHCR-Image kann nicht gepullt werden
 
-`ghcr.io/baarai/artex:0.7.3` lässt sich ohne GHCR-Zugangsdaten pullen. Ein `denied`-Fehler bedeutet, dass der Tag
+`ghcr.io/vunokfertoas/artex:0.7.3` lässt sich ohne GHCR-Zugangsdaten pullen. Ein `denied`-Fehler bedeutet, dass der Tag
 falsch geschrieben ist oder vor der ersten Veröffentlichung liegt: Setze `ARTEX_IMAGE_TAG` auf einen veröffentlichten Tag (`0.7.3` oder
 `latest`), oder verwende den Checkout-Build in [Option 2](#option-2-docker-compose-manuell).
 

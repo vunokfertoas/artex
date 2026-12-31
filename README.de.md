@@ -82,7 +82,7 @@ docker compose logs artex | grep "Setup token"
 > [Docker Desktop unter Windows und macOS](#docker-desktop-unter-windows-und-macos).
 
 > Multi-Arch-Release-Images (`linux/amd64`, `linux/arm64`) werden in der GitHub Container
-> Registry unter `ghcr.io/baarai/artex` veröffentlicht; `0.7.1` und später lassen sich anonym pullen. Für das Pullen des
+> Registry unter `ghcr.io/vunokfertoas/artex` veröffentlicht; `0.7.1` und später lassen sich anonym pullen. Für das Pullen des
 > vorgefertigten Images und alle anderen Installationswege (Skript, Binaries, Quellcode, Release-Archive)
 > siehe [Installation](#installation).
 
@@ -451,7 +451,7 @@ um PostgreSQL auf dem Host zu erreichen. Bei nativem Linux Docker Engine füge f
 den erreichbaren Hostnamen deines Datenbankservers.
 
 ```bash
-docker pull ghcr.io/baarai/artex:latest
+docker pull ghcr.io/vunokfertoas/artex:latest
 
 mkdir -p data keys
 docker run -d --name artex \
@@ -467,7 +467,7 @@ docker run -d --name artex \
   -e ARTEX_JWT_KEY_DIR=/app/keys \
   -v "$PWD/data:/app/data" \
   -v "$PWD/keys:/app/keys" \
-  ghcr.io/baarai/artex:latest
+  ghcr.io/vunokfertoas/artex:latest
 # → http://localhost:8787  (docker logs artex | grep "Setup token")
 ```
 
@@ -923,7 +923,7 @@ den `depends_on`-Block und das Volume `pgdata` aus `docker-compose.yml` und rich
 ```yaml
 services:
   artex:
-    image: ghcr.io/baarai/artex:latest
+    image: ghcr.io/vunokfertoas/artex:latest
     security_opt:
       - "no-new-privileges:true"
     environment:
@@ -1176,8 +1176,8 @@ Der Build mit `--profile build-only` hält die Sandbox-Images pro Aufgabe mit de
 wie es auch `./update.sh` tut; ohne ihn würde ein Pull, der `Dockerfile.worker` oder
 `Dockerfile.egress-proxy` geändert hat, den laufenden Stack auf den alten Images lassen (#900).
 
-Wenn du den vorgefertigten Container `ghcr.io/baarai/artex` direkt betreibst, ziehe den neuen Tag (`docker pull
-ghcr.io/baarai/artex:latest` oder ein gepinntes `:v<version>`) und erstelle den Container mit denselben
+Wenn du den vorgefertigten Container `ghcr.io/vunokfertoas/artex` direkt betreibst, ziehe den neuen Tag (`docker pull
+ghcr.io/vunokfertoas/artex:latest` oder ein gepinntes `:v<version>`) und erstelle den Container mit denselben
 `/app/data`- und `/app/keys`-Mounts neu. Wenn du den vorgefertigten Compose-Stack betreibst, lautet das Update:
 
 ```bash

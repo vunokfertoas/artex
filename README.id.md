@@ -81,7 +81,7 @@ docker compose logs artex | grep "Setup token"
 > [Docker Desktop di Windows dan macOS](#docker-desktop-di-windows-dan-macos).
 
 > Image rilis multi-arch (`linux/amd64`, `linux/arm64`) dipublikasikan ke GitHub Container
-> Registry di `ghcr.io/baarai/artex`; `0.7.1` dan setelahnya bisa di-pull tanpa autentikasi. Untuk menarik
+> Registry di `ghcr.io/vunokfertoas/artex`; `0.7.1` dan setelahnya bisa di-pull tanpa autentikasi. Untuk menarik
 > image siap pakai dan semua jalur instalasi lainnya (skrip, binary, sumber, arsip rilis),
 > lihat [Instalasi](#instalasi).
 
@@ -453,7 +453,7 @@ Docker Desktop untuk menjangkau PostgreSQL di host. Pada Docker Engine Linux nat
 hostname database server yang dapat dijangkau.
 
 ```bash
-docker pull ghcr.io/baarai/artex:latest
+docker pull ghcr.io/vunokfertoas/artex:latest
 
 mkdir -p data keys
 docker run -d --name artex \
@@ -469,7 +469,7 @@ docker run -d --name artex \
   -e ARTEX_JWT_KEY_DIR=/app/keys \
   -v "$PWD/data:/app/data" \
   -v "$PWD/keys:/app/keys" \
-  ghcr.io/baarai/artex:latest
+  ghcr.io/vunokfertoas/artex:latest
 # → http://localhost:8787  (docker logs artex | grep "Setup token")
 ```
 
@@ -870,7 +870,7 @@ Untuk menjalankan ARTEX terhadap server PostgreSQL eksternal dengan Docker Compo
 ```yaml
 services:
   artex:
-    image: ghcr.io/baarai/artex:latest
+    image: ghcr.io/vunokfertoas/artex:latest
     security_opt:
       - "no-new-privileges:true"
     environment:
@@ -1115,8 +1115,8 @@ Build `--profile build-only` menjaga image sandbox per tugas tetap sesuai dengan
 sama seperti yang dilakukan `./update.sh`; tanpanya, pull yang mengubah `Dockerfile.worker` atau
 `Dockerfile.egress-proxy` akan meninggalkan stack yang berjalan pada image lama (#900).
 
-Jika menjalankan container `ghcr.io/baarai/artex` siap pakai secara langsung, tarik tag baru (`docker pull
-ghcr.io/baarai/artex:latest` atau `:v<version>` yang dipin) dan buat ulang container dengan mount
+Jika menjalankan container `ghcr.io/vunokfertoas/artex` siap pakai secara langsung, tarik tag baru (`docker pull
+ghcr.io/vunokfertoas/artex:latest` atau `:v<version>` yang dipin) dan buat ulang container dengan mount
 `/app/data` dan `/app/keys` yang sama. Jika memakai stack Compose siap pakai, update-nya:
 
 ```bash
