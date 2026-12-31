@@ -1,0 +1,8 @@
+# NOTICE
+
+This repository is an adapted work.
+
+- Upstream: https://github.com/BaaRai/ARTEX (AGPL-3.0)
+- Changes: replaced author / repository / social links with vunokfertoas/artex and its landing page,
+  rewrote README, added the docs landing page, removed upstream CI files.
+- Upstream LICENSE is retained.

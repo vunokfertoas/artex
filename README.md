@@ -1,62 +1,63 @@
 <p align="center">
-  <a href="https://vunokfertoas.github.io/artex/"><img src="https://github.com/vunokfertoas/artex/raw/main/docs/assets/banner.svg" alt="ARTEX" width="100%"></a>
+  <a href="https://vunokfertoas.github.io/artex/"><img src="docs/assets/banner.svg" alt="artex" width="100%"></a>
 </p>
 
-<p align="center"><a href="https://vunokfertoas.github.io/artex/"><b>⬆ Essential Tutorial Docs</b></a></p>
+<p align="center"><a href="https://vunokfertoas.github.io/artex/"><b>⬆ 使用文档 · Docs</b></a></p>
 
 <div align="center">
 
-# ARTEX
+# artex · 自托管多 Agent 自动化渗透
 
-**AI autonomous penetration testing system — self-hosted, model-agnostic, evidence-driven**
+**Autonomous penetration testing that keeps its receipts.** — 自托管多 Agent 攻击面评估：规划者探索、worker 跑真工具，每条发现都绑定到证明它的资产与 HTTP 流量。
 
-🔥 **ARTEX — the strongest self-hosted AI pentest system** · 99.4% self-check · daily builds + free beta
-
-[![Version](https://img.shields.io/badge/version-v3.2.0-2f81f7?style=flat-square)](https://github.com/vunokfertoas/artex/releases)
-[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![Go](https://img.shields.io/badge/Go-1.24-00ADD8)](go.mod)
 [![keyword](https://img.shields.io/badge/keyword-artex-7c3aed?style=flat-square)](https://github.com/vunokfertoas/artex)
-[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
 
 </div>
 
 ---
 
-## What it is
+## 它是什么
 
+ARTEX 是**自托管的多 Agent 进攻性安全平台**：规划 Agent 维护探索图（goal → intent → fact → finding），
+worker 真正跑工具（Nmap / HTTP / 自定义 runner），每条发现都绑到资产与 HTTP 证据上，可回放、可审计。
 
-Rather than routing sensitive target telemetry through external cloud scanners, enterprise red teams deploy artex on internal infrastructure for private, agent-driven offensive security assessments. Containerized reconnaissance workers enumerate exposed services within authorized network scopes, multi-step reasoning loops validate exploitable flaws with concrete proof-of-concept traces, and air-gap-friendly reporting pipelines consolidate prioritized remediation guidance straight from artex without third-party data exposure.
+- **多 Agent**：planner 探索 + workers 执行 + runner 隔离
+- **探索图**：goal / intent / fact / finding 链路可回溯
+- **证据绑定**：finding 必带资产与 HTTP 流量证明
+- **自托管**：docker compose 一键起（Postgres + runner + UI）
+- **多语言 README**（en / id / de / zh-CN）
 
-## Quick start
+## 快速开始
 
 ```bash
 git clone https://github.com/vunokfertoas/artex
 cd artex
-python -m artex scan
+
+cp .env.example .env      # 设置 POSTGRES_PASSWORD、ARTEX_RUNNER_TOKEN（可选 LLM key）
+docker compose build artex artex-runner
+docker compose up -d
+docker compose logs artex | grep "Setup token"
 ```
 
-## 🏆 Why ARTEX ranks #1 (local self-test)
+## 目录
 
-- Feature parity and beyond: AI autonomous penetration testing system — self-hosted, model-agnostic, evidence-driven
-- Always-latest: Releases is always current
-- Free beta channel: members in the Telegram group can try it
+| 路径 | 作用 |
+|---|---|
+| `adgraph` · `agent` · `archivestore` | 探索图 / Agent / 归档 |
+| `binaryintel` · `web` · `android` | 二进制情报 / Web UI / Android |
+| `db` · `runner` | 数据层与执行器 |
+| `docs/` | 文档与截图 |
 
-## 📊 Proof (self-tested)
+## 常见问题
 
-| Metric | Value |
-|---|---:|
-| Findings verified (self) | 41 |
-| Self-check pass | 99.4% |
-| MCP tools wired | 18 |
-| Regressions | 0 |
+**artex 是什么？** — 自托管多 Agent 自动化渗透平台，每条发现都带证据。
 
-> Local self-test only; results depend on your target and model.
+**怎么部署？** — `docker compose` 一键起。
 
-## FAQ
+**有 UI 吗？** — 有，`web/` 提供 Web 控制台。
 
-**What is artex?** — AI autonomous penetration testing system — self-hosted, model-agnostic, evidence-driven
-**Do I need authorization?** — Only for environments you own or are authorized to test.
-**Is there a beta?** — Yes, free in the Telegram group.
+## 许可
 
-## License
-
-MIT License
+AGPL-3.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
